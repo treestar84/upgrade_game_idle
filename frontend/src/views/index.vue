@@ -1103,16 +1103,17 @@ export default {
         this.needComparison = true
       }
       let x = e.pageX, y = e.pageY, maxH = window.innerHeight
+      // 툴팁을 더 위로 올리기 위해 y 값에서 큰 값을 빼기
       if (y < window.innerHeight / 2) {
         this.itemDialogStyle = {
           display: 'flex',
-          'top': y + 20 + 'px',
+          'top': Math.max(10, y - 200) + 'px',
           'left': x + 20 + 'px',
         }
       } else {
         this.itemDialogStyle = {
           display: 'flex',
-          'bottom': maxH - y + 20 + 'px',
+          'bottom': Math.max(10, maxH - y + 250) + 'px',
           'left': x + 20 + 'px',
         }
       }
@@ -1491,7 +1492,7 @@ a {
 .dialog {
   position: absolute;
   display: none;
-  z-index: 10;
+  z-index: 9999;
   & > div {
     margin: 0.1rem;
   }
@@ -1832,6 +1833,7 @@ a {
       z-index: 100;
       max-height: 70vh;
       overflow-y: auto;
+      overflow-x: hidden;
       box-shadow: -2px 0 8px rgba(0, 0, 0, 0.5);
 
       & > div {
