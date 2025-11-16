@@ -1736,4 +1736,231 @@ a {
     white-space: nowrap;
   }
 }
+
+// 모바일 세로 화면 최적화 (768px 이하)
+@media (max-width: 768px) {
+  .main {
+    display: block !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    // 상단 영역: 스탯/캐릭터 정보 (왼쪽) + 장비 정보 (오른쪽)
+    .user-status {
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: calc(50% - 0.15rem) !important;
+      height: auto !important;
+      margin: 0.1rem !important;
+      margin-right: 0.05rem !important;
+      display: block !important;
+      float: left !important;
+      box-sizing: border-box;
+
+      & > div {
+        width: 100%;
+        margin-bottom: 0.05rem;
+      }
+
+      .other {
+        padding: 0.1rem;
+
+        & > div, .item {
+          width: 33.33%;
+          height: auto;
+          padding: 0.05rem;
+        }
+      }
+    }
+
+    .user-item {
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: calc(50% - 0.15rem) !important;
+      height: auto !important;
+      margin: 0.1rem !important;
+      margin-left: 0.05rem !important;
+      display: block !important;
+      float: left !important;
+      padding: 0.1rem !important;
+      box-sizing: border-box;
+
+      & > div:not(.uii) {
+        width: 100%;
+        margin: 0.05rem 0;
+      }
+
+      .uii {
+        width: 100%;
+        flex-direction: column;
+
+        & > div {
+          width: 100%;
+          margin: 0.02rem 0;
+        }
+      }
+    }
+
+    // 중간 영역: 지도 중앙 배치 + 오른쪽 세로 버튼 메뉴
+    .map {
+      position: relative;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: auto;
+      width: calc(100% - 0.75rem);
+      height: 5.5rem;
+      margin: 0.1rem auto;
+      margin-right: 0.75rem;
+      display: block;
+      clear: both;
+    }
+
+    .menu {
+      position: fixed;
+      right: 0.05rem;
+      top: 30%;
+      transform: translateY(-20%);
+      left: auto;
+      bottom: auto;
+      flex-direction: column;
+      padding: 0.08rem 0.04rem;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 0.12rem 0 0 0.12rem;
+      z-index: 100;
+      max-height: 70vh;
+      overflow-y: auto;
+      box-shadow: -2px 0 8px rgba(0, 0, 0, 0.5);
+
+      & > div {
+        margin: 0.08rem 0;
+
+        .Backpack {
+          width: 0.55rem;
+          height: 0.55rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 0.08rem;
+          transition: all 0.2s;
+
+          &:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0.95);
+          }
+
+          img {
+            max-width: 0.42rem;
+            max-height: 0.42rem;
+          }
+        }
+      }
+    }
+
+    // 하단 영역: 텍스트 출력 패널
+    .sys-info {
+      position: relative !important;
+      left: 0 !important;
+      bottom: auto !important;
+      width: calc(100% - 0.2rem) !important;
+      height: 3rem !important;
+      min-height: 2rem;
+      margin: 0.1rem !important;
+      margin-top: 0 !important;
+      clear: both;
+
+      #sysInfo {
+        font-size: 0.12rem;
+      }
+
+      .clear {
+        font-size: 0.12rem;
+        padding: 0.05rem;
+      }
+    }
+
+    // 다이얼로그 위치 조정
+    .dialog {
+      max-width: 90vw;
+      flex-wrap: wrap;
+
+      & > div {
+        margin: 0.05rem;
+      }
+    }
+
+    .dialog-backpackPanel {
+      width: 90vw;
+      max-width: 90vw;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .item-close {
+      display: block;
+    }
+
+    // 던전 정보 패널 크기 조정
+    .dungeons-Info {
+      width: 90vw;
+      max-width: 90vw;
+      height: auto;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+  }
+}
+
+// 초소형 모바일 (480px 이하)
+@media (max-width: 480px) {
+  .main {
+    .user-status {
+      .other {
+        & > div, .item {
+          width: 25%;
+
+          img {
+            width: 0.25rem !important;
+            height: 0.25rem !important;
+          }
+
+          .value {
+            font-size: 0.16rem !important;
+          }
+        }
+      }
+    }
+
+    .map {
+      height: 4rem;
+      width: calc(100% - 0.6rem);
+      margin-right: 0.6rem;
+    }
+
+    .menu {
+      & > div {
+        .Backpack {
+          width: 0.4rem;
+          height: 0.4rem;
+
+          img {
+            max-width: 0.32rem;
+            max-height: 0.32rem;
+          }
+        }
+      }
+    }
+
+    .sys-info {
+      height: 2.5rem;
+
+      #sysInfo {
+        font-size: 0.11rem;
+      }
+    }
+  }
+}
 </style>
