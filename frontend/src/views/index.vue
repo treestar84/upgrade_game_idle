@@ -8,6 +8,7 @@
             <div class="value">
               <span>lv {{playerLv}}</span>
               <span style="font-size:0.16rem">환생 횟수: {{$store.state.reincarnation.count}}</span>
+              <span style="font-size:0.16rem; color:#ffd700; margin-left:0.1rem">{{$store.state.currentRecord.nickname}}</span>
             </div>
           </div>
         </template>
@@ -427,6 +428,7 @@
     <extras></extras>
     <qa></qa>
     <setting></setting>
+    <character-name-modal :show="showCharacterNameModal" @confirm="onCharacterNameConfirm"></character-name-modal>
   </div>
 </template>
 <script>
@@ -443,6 +445,7 @@ import extras from './component/extras'
 import setting from './component/setting'
 import qa from './component/qa'
 import cTooltip from './uiComponent/tooltip'
+import characterNameModal from './uiComponent/characterNameModal'
 import { assist } from '../assets/js/assist';
 import { Base64 } from 'js-base64';
 import handle from '../assets/js/handle'
@@ -489,9 +492,10 @@ export default {
       saveData: {},
       saveDateString: '',
       debounceTime: {},  // 디바운스 타이머
+      showCharacterNameModal: false,  // 캐릭터 이름 입력 모달 표시 여부
     };
   },
-  components: { weaponPanel, armorPanel, ringPanel, neckPanel, dungeons, backpackPanel, shopPanel, cTooltip, strengthenEquipment, extras, qa, setting, reinPanel },
+  components: { weaponPanel, armorPanel, ringPanel, neckPanel, dungeons, backpackPanel, shopPanel, cTooltip, characterNameModal, strengthenEquipment, extras, qa, setting, reinPanel },
   created() {
     // 창 크기 대응
     window.onresize = () => {
@@ -505,6 +509,9 @@ export default {
 
     };
     this.initial()
+
+    // 캐릭터 이름 확인
+    this.checkCharacterName()
 
     // 브라우저가 백그라운드 상태인지 감지
     document.addEventListener("visibilitychange", e => {
@@ -583,6 +590,31 @@ export default {
     }
   },
   methods: {
+    /**
+     * 캐릭터 이름 확인 및 모달 표시
+     */
+    checkCharacterName() {
+      const savedName = localStorage.getItem('characterName')
+      if (!savedName) {
+        // 캐릭터 이름이 없으면 모달 표시
+        this.showCharacterNameModal = true
+      } else {
+        // 캐릭터 이름이 있으면 store에 저장
+        this.$store.commit('set_player_nickname', savedName)
+      }
+    },
+    /**
+     * 캐릭터 이름 확정 콜백
+     */
+    onCharacterNameConfirm(name) {
+      this.showCharacterNameModal = false
+      console.log('캐릭터 이름 설정됨:', name)
+      // 환영 메시지 추가
+      this.$store.commit('set_sys_info', {
+        type: 'success',
+        msg: `${name}님 환영합니다! 모험을 시작하세요.`
+      })
+    },
     /**
      * 기록 갱신 시 백엔드에 자동 제출
      */

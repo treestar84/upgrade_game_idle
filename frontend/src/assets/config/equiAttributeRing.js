@@ -175,8 +175,8 @@ export const equiAttributeRing = {
           },]
         },
         {
-          name: '어혼의 반지',
-          des: '나와라, 카잔! 방황하는 모든 영혼을 흡수하라! —— 귀검사 존',
+          name: '영희의 반지',
+          des: '나와라, 방황하는 모든 영혼을 흡수하라! —— 영희',
           iconSrc: './icons/Ac_10.png',
           entry: [{
             'valCoefficient': 0.7,

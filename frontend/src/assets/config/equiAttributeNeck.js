@@ -219,7 +219,7 @@ export const equiAttributeNeck = {
           }]
         },
         {
-          name: '은혼의 눈',
+          name: '영희의 눈',
           des: '모든 것을 꿰뚫어 보는 은빛 눈동자.',
           iconSrc: './icons/Ac_5.png',
           entry: [{

@@ -326,7 +326,7 @@ export const equiAttributeWeapon = {
         }]
       },
       {
-        name: '빙결의 칼날',
+        name: '영희의 칼날',
         des: '칼날이 얼음으로 뒤덮여 있어 닿는 적마다 얼어붙습니다.',
         iconSrc: './icons/W_Sword018.png',
         entry: [{

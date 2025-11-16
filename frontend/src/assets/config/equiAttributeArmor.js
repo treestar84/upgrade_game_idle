@@ -295,8 +295,8 @@ export const equiAttributeArmor = {
           }]
         },
         {
-          name: '하피 퍼 슈트',
-          des: '하피의 보송보송한 털이 덮여 있습니다.',
+          name: '영희의 슈트',
+          des: '두꺼운 갑주가 안에 있고 겉은 부드러운 털이 덮여 있습니다.',
           iconSrc: './icons/A_A9.png',
           entry: [{
             'valCoefficient': 0.8,

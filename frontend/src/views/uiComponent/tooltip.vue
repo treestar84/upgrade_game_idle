@@ -108,12 +108,11 @@ export default {
   position: absolute;
   left:50%;
   transform: translate(-50%,100%);
-  min-width: 2rem;
+  min-width: 1.5rem;
   border: 1px solid #fff;
   border-radius: 4px;
-  padding: 0.15rem;
+  padding: 0.08rem 0.12rem;
   background: #111111;
-  padding-top: 0.45rem;
   font-size: 0.12rem;
   font-weight: normal;
   z-index: 9999;
@@ -121,19 +120,8 @@ export default {
   .info {
     font-size: 0.12rem;
     font-weight: normal;
-    margin-top: 0.05rem;
-  }
-  &::after {
-    position: absolute;
-    top: 0.05rem;
-    left: 50%;
-    transform: translateX(-50%);
-    content: "";
-    display: flex;
-    width: 0.4rem;
-    height: 0.4rem;
-    background-image: url(../../assets/icons/tips.png);
-    background-size: cover;
+    margin: 0.02rem 0;
+    line-height: 1.3;
   }
 }
 .top{
@@ -146,13 +134,12 @@ export default {
 /* body에 렌더링되는 툴팁 스타일 (scoped 제외) */
 .c-tooltip-tip-body {
   position: fixed;
-  min-width: 2rem;
+  min-width: 1.5rem;
   max-width: 3.5rem;
   border: 1px solid #fff;
   border-radius: 4px;
-  padding: 0.15rem;
+  padding: 0.08rem 0.12rem;
   background: #111111;
-  padding-top: 0.45rem;
   font-size: 0.12rem;
   font-weight: normal;
   z-index: 10000;
@@ -162,32 +149,15 @@ export default {
   .info {
     font-size: 0.12rem;
     font-weight: normal;
-    margin-top: 0.05rem;
+    margin: 0.02rem 0;
+    line-height: 1.3;
     color: #fff;
   }
 
   p {
-    margin: 0;
+    margin: 0.02rem 0;
     padding: 0;
-  }
-
-  &::after {
-    position: absolute;
-    top: 0.05rem;
-    left: 50%;
-    transform: translateX(-50%);
-    content: "";
-    display: flex;
-    width: 0.4rem;
-    height: 0.4rem;
-    background-image: url(../../assets/icons/tips.png);
-    background-size: cover;
-  }
-
-  &.top::after {
-    left: auto;
-    right: 0.1rem;
-    transform: none;
+    line-height: 1.3;
   }
 }
 </style>
