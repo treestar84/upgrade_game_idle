@@ -1793,30 +1793,38 @@ a {
       }
 
       .uii {
-        width: 100%;
-        flex-direction: column;
+        width: 100% !important;
+        flex-direction: row !important;
         display: flex !important;
+        margin: 0 !important;
+        padding: 0.08rem !important;
+        background: rgba(0, 0, 0, 0.7) !important;
+        justify-content: space-between !important;
+        gap: 0.1rem !important;
 
         & > div {
-          width: 100%;
-          margin: 0.02rem 0;
+          flex: 1 !important;
+          margin: 0 !important;
         }
 
         .gold {
           display: flex !important;
-          align-items: center;
-          padding: 0.05rem 0.1rem;
-          font-size: 0.14rem;
-          height: auto;
-          min-height: 0.4rem;
-          background: rgba(0, 0, 0, 0.7);
+          align-items: center !important;
+          justify-content: space-between !important;
+          padding: 0.05rem 0.08rem !important;
+          font-size: 0.14rem !important;
+          height: auto !important;
+          min-height: 0.4rem !important;
+          width: auto !important;
+          margin: 0 !important;
+          background: transparent !important;
 
           span {
-            font-size: 0.14rem;
-            font-weight: bold;
-            flex: 1;
-            text-align: right;
-            padding-right: 0.1rem;
+            font-size: 0.14rem !important;
+            font-weight: bold !important;
+            margin-left: 0.05rem !important;
+            text-align: right !important;
+            padding-right: 0 !important;
           }
         }
       }
