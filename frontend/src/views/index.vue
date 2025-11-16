@@ -1795,10 +1795,29 @@ a {
       .uii {
         width: 100%;
         flex-direction: column;
+        display: flex !important;
 
         & > div {
           width: 100%;
           margin: 0.02rem 0;
+        }
+
+        .gold {
+          display: flex !important;
+          align-items: center;
+          padding: 0.05rem 0.1rem;
+          font-size: 0.14rem;
+          height: auto;
+          min-height: 0.4rem;
+          background: rgba(0, 0, 0, 0.7);
+
+          span {
+            font-size: 0.14rem;
+            font-weight: bold;
+            flex: 1;
+            text-align: right;
+            padding-right: 0.1rem;
+          }
         }
       }
     }
