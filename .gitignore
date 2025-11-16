@@ -1,0 +1,89 @@
+# BMAD (local only)
+.bmad-core/
+.bmad-*/
+.claude/
+.cursor/
+.gemini/
+web-bundles/
+
+# ============ Node.js & npm ============
+node_modules/
+package-lock.json
+yarn.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# ============ Build & Distribution ============
+/dist
+/build
+/.next
+/out
+*.tsbuildinfo
+
+# ============ IDE & Editor ============
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ============ Environment Files ============
+.env
+.env.local
+.env.*.local
+.env.production.local
+
+# ============ OS Specific ============
+.AppleDouble
+.LSOverride
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+desktop.ini
+
+# ============ Testing & Coverage ============
+/coverage
+/.nyc_output
+/test-results
+*.lcov
+
+# ============ Temporary Files ============
+/tmp
+/*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.cache
+
+# ============ Backend (Python/Node.js) ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+/venv
+/env
+/.venv
+
+# ============ Frontend (Vue.js) ============
+/frontend/node_modules
+/frontend/dist
+/frontend/.web-bundles
+/frontend/.cache
+/frontend/.serve
+
+# ============ Development Server ============
+.serve
+.hot-reload
+
+
+#md
+*.md
+!README.md
