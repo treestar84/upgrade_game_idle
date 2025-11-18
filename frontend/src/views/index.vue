@@ -302,6 +302,18 @@
 
       <cTooltip :placement="'top'">
         <template v-slot:content>
+          <div class="Backpack" @click="openMenuPanel('leaderboard')">
+            <img src="../assets/icons/menu/quest_icon_07.png" alt="">
+          </div>
+        </template>
+        <template v-slot:tip>
+          <p class="info">* 전체 랭킹</p>
+          <p class="info">* 모든 플레이어의 순위 확인</p>
+        </template>
+      </cTooltip>
+
+      <cTooltip :placement="'top'">
+        <template v-slot:content>
           <div class="Backpack" @click="saveGame">
             <img src="../assets/icons/menu/icon_save.png" alt="">
           </div>
@@ -429,6 +441,7 @@
     <qa></qa>
     <setting></setting>
     <character-name-modal :show="showCharacterNameModal" @confirm="onCharacterNameConfirm"></character-name-modal>
+    <leaderboard-panel :show="leaderboardPanelOpened" @close="leaderboardPanelOpened = false"></leaderboard-panel>
   </div>
 </template>
 <script>
@@ -446,6 +459,7 @@ import setting from './component/setting'
 import qa from './component/qa'
 import cTooltip from './uiComponent/tooltip'
 import characterNameModal from './uiComponent/characterNameModal'
+import leaderboardPanel from './component/leaderboardPanel'
 import { assist } from '../assets/js/assist';
 import { Base64 } from 'js-base64';
 import handle from '../assets/js/handle'
@@ -479,6 +493,7 @@ export default {
       backpackPanelOpened: false,
       reinPanelOpened: false,
       shopPanelOpened: false,
+      leaderboardPanelOpened: false,
       importSaveDataPanelOpened: false,
       exportSaveDataPanelOpened: false,
       strengthenEquipmentPanelOpened: false,
@@ -495,7 +510,7 @@ export default {
       showCharacterNameModal: false,  // 캐릭터 이름 입력 모달 표시 여부
     };
   },
-  components: { weaponPanel, armorPanel, ringPanel, neckPanel, dungeons, backpackPanel, shopPanel, cTooltip, characterNameModal, strengthenEquipment, extras, qa, setting, reinPanel },
+  components: { weaponPanel, armorPanel, ringPanel, neckPanel, dungeons, backpackPanel, shopPanel, cTooltip, characterNameModal, leaderboardPanel, strengthenEquipment, extras, qa, setting, reinPanel },
   created() {
     // 창 크기 대응
     window.onresize = () => {
@@ -1082,7 +1097,7 @@ export default {
       })
     },
     openMenuPanel(type) {
-      this.backpackPanelOpened = this.shopPanelOpened = false
+      this.backpackPanelOpened = this.shopPanelOpened = this.leaderboardPanelOpened = false
       switch (type) {
         case 'backpack':
           this.backpackPanelOpened = !this.backpackPanelOpened
@@ -1093,13 +1108,16 @@ export default {
         case 'rein':
           this.reinPanelOpened = !this.reinPanelOpened
           break;
+        case 'leaderboard':
+          this.leaderboardPanelOpened = !this.leaderboardPanelOpened
+          break;
         default:
           break;
       }
 
     },
     closePanel() {
-      this.backpackPanelOpened = this.shopPanelOpened = this.importSaveDataPanelOpened = this.exportSaveDataPanelOpened = this.strengthenEquipmentPanelOpened = this.reinPanelOpened = false
+      this.backpackPanelOpened = this.shopPanelOpened = this.leaderboardPanelOpened = this.importSaveDataPanelOpened = this.exportSaveDataPanelOpened = this.strengthenEquipmentPanelOpened = this.reinPanelOpened = false
       this.GMOpened = false
       this.saveDateString = ''
 
