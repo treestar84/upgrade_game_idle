@@ -3,7 +3,7 @@
  * 백엔드 게임 서버와 연동하는 랭킹 데이터 관련 함수
  */
 
-const BACKEND_URL = process.env.VUE_APP_BACKEND_URL || 'http://localhost:3001'
+const BACKEND_URL = process.env.VUE_APP_BACKEND_URL || 'http://localhost:3000'
 
 /**
  * 점수 데이터 제출

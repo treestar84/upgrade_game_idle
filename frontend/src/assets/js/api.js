@@ -9,7 +9,7 @@ import vue from '../../main'
 export async function getAxiosInstance() {
   var baseURL, instance
 
-  baseURL = 'http://couy.xyz:3001/';
+  baseURL = 'http://couy.xyz:3000/';
 
   /** 
    * 요청 실패 시 공통 처리

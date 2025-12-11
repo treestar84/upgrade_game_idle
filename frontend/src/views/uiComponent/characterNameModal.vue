@@ -82,7 +82,7 @@ export default {
 
       try {
         // 백엔드 API 호출
-        const response = await axios.post('http://localhost:3001/api/character/create', { name })
+        const response = await axios.post('http://localhost:3000/api/character/create', { name })
 
         if (response.data.status === 'ok') {
           // 로컬스토리지에 저장

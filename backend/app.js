@@ -5,7 +5,7 @@ const parser = require('koa-bodyparser')
 const catchError = require('./middlewares/exceptions')
 const cors = require('koa2-cors')
 
-const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3001
+const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000
 const MAX_PORT_RETRIES = 5
 
 app.use(parser())

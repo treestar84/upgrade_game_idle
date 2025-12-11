@@ -71,7 +71,7 @@ export default {
       this.loading = true
       this.error = ''
       try {
-        const response = await axios.get('http://localhost:3001/api/leaderboard/list?limit=20')
+        const response = await axios.get('http://localhost:3000/api/leaderboard/list?limit=20')
         this.entries = response.data.entries || []
       } catch (err) {
         console.error('랭킹 로드 오류:', err)
