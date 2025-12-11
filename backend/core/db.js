@@ -13,7 +13,7 @@ const sequelize = new Sequelize(dbName,username,password,{
   dialect:'mysql',
   host,
   port,
-  logging:true,
+  logging:false,
   timezone:'+08:00',
   define:{
     timestamps:true,  //创建时间与更改时间
